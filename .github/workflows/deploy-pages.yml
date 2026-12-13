@@ -33,6 +33,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Restore Brookside gallery photos
+        shell: bash
+        # The compressed image bundle is split across environment secrets to fit GitHub's limit.
+        env:
+          BROOKSIDE_GALLERY_1: ${{ secrets.BROOKSIDE_GALLERY_1 }}
+          BROOKSIDE_GALLERY_2: ${{ secrets.BROOKSIDE_GALLERY_2 }}
+          BROOKSIDE_GALLERY_3: ${{ secrets.BROOKSIDE_GALLERY_3 }}
+          BROOKSIDE_GALLERY_4: ${{ secrets.BROOKSIDE_GALLERY_4 }}
+          BROOKSIDE_GALLERY_5: ${{ secrets.BROOKSIDE_GALLERY_5 }}
+          BROOKSIDE_GALLERY_6: ${{ secrets.BROOKSIDE_GALLERY_6 }}
+          BROOKSIDE_GALLERY_7: ${{ secrets.BROOKSIDE_GALLERY_7 }}
+          BROOKSIDE_GALLERY_8: ${{ secrets.BROOKSIDE_GALLERY_8 }}
+          BROOKSIDE_GALLERY_9: ${{ secrets.BROOKSIDE_GALLERY_9 }}
+          BROOKSIDE_GALLERY_10: ${{ secrets.BROOKSIDE_GALLERY_10 }}
+        run: |
+          gallery_dir=public/images/gallery/brookside
+          mkdir -p "$gallery_dir"
+          for index in {1..10}; do
+            chunk="BROOKSIDE_GALLERY_$index"
+            printf '%s' "${!chunk:?Missing Brookside gallery archive chunk}"
+          done | base64 --decode | tar -xz -C "$gallery_dir"
+
       - name: Build site
         run: npm run build
 

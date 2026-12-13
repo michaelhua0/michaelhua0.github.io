@@ -99,18 +99,18 @@ export const momentsPhotos: GalleryPhoto[] = [
 ];
 
 function brooksidePhoto(name: string, alt: string): GalleryPhoto[] {
-  const path = `brookside/${name}`;
-  const src = `gallery/${path}.webp`;
-  if (!__BROOKSIDE_GALLERY_FILES__.includes(src)) return [];
+  const sources = gallerySources(`brookside/${name}`, 1200).filter(({ src }) =>
+    __BROOKSIDE_GALLERY_FILES__.includes(src),
+  );
+  const largest = sources.at(-1);
+  if (!largest) return [];
 
   return [{
-    src,
+    src: largest.src,
     alt,
-    width: 1200,
-    height: 900,
-    sources: gallerySources(path, 1200).filter(({ src }) =>
-      __BROOKSIDE_GALLERY_FILES__.includes(src),
-    ),
+    width: largest.width,
+    height: largest.width * 3 / 4,
+    sources,
   }];
 }
 
