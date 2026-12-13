@@ -1,5 +1,7 @@
 import type { ResponsiveImageSource } from "../lib/images";
 
+declare const __BROOKSIDE_GALLERY_FILES__: string[];
+
 export interface GalleryPhoto {
   src: string;
   alt: string;
@@ -96,17 +98,34 @@ export const momentsPhotos: GalleryPhoto[] = [
   },
 ];
 
-/* The Home gallery uses a masonry layout that preserves each photo's aspect
-   ratio. Order interleaves subjects for visual variety. */
+function brooksidePhoto(name: string, alt: string): GalleryPhoto[] {
+  const path = `brookside/${name}`;
+  const src = `gallery/${path}.webp`;
+  if (!__BROOKSIDE_GALLERY_FILES__.includes(src)) return [];
+
+  return [{
+    src,
+    alt,
+    width: 1200,
+    height: 900,
+    sources: gallerySources(path, 1200).filter(({ src }) =>
+      __BROOKSIDE_GALLERY_FILES__.includes(src),
+    ),
+  }];
+}
+
 export const homeGalleryItems: GalleryPhoto[] = [
   momentsPhotos[0], // fencing
   momentsPhotos[1], // isef group
+  ...brooksidePhoto("brookside-classroom", "Brookside elementary students watching a mentorship presentation"),
   momentsPhotos[2], // brain poster
   momentsPhotos[3], // history award
   momentsPhotos[4], // research talk
+  ...brooksidePhoto("brookside-awards", "Students receiving awards at the Brookside mentorship program"),
   momentsPhotos[5], // jshs friends
   momentsPhotos[6], // msst poster
   isef2026Photos[0], // acm award
+  ...brooksidePhoto("brookside-group", "Brookside mentorship participants posing together with their certificates"),
   isef2026Photos[2], // midjourney selfie
   isef2026Photos[1], // midjourney award
 ];

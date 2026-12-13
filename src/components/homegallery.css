@@ -4,35 +4,35 @@
   background: var(--white);
 }
 
-/* Justified rows: every frame is scaled from its own aspect ratio, so each
-   row shares a single height and fills the full measure edge to edge. Nothing
-   is cropped and no column is left hanging, which is what the CSS-columns
-   masonry could not do -- it ordered photos down the columns and left the
-   short column stranded. */
+.home-gallery--expanded.section {
+  padding-block: clamp(10px, 1vw, 14px);
+}
+
 .home-gallery__grid {
-  --row-h: clamp(128px, 11.7vw, 152px);
+  --gallery-gap: clamp(8px, 1.1vw, 13px);
+  display: grid;
+  gap: var(--gallery-gap);
+}
+
+.home-gallery__row {
   display: flex;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.1vw, 13px);
+  gap: var(--gallery-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .home-gallery__item {
-  /* grow and basis both track the ratio, so widths stay proportional to it
-     when the row distributes its slack and the heights come out equal. */
-  flex: var(--r) 1 calc(var(--r) * var(--row-h));
-  /* keeps a short final row from inflating to fill the width on its own */
-  max-width: calc(var(--r) * var(--row-h) * 1.5);
-  margin: 0;
+  /* Proportional widths give the photos in each row a common height. */
+  flex: var(--ratio) 1 0;
+  min-width: 0;
 }
 
 .home-gallery__photo {
   position: relative;
   margin: 0;
   height: 100%;
-  aspect-ratio: var(--r);
+  aspect-ratio: var(--ratio);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--border-strong) 82%, transparent);
   background: var(--bg);
@@ -52,4 +52,10 @@
   inset: 0;
   pointer-events: none;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--white) 4%, transparent);
+}
+
+@media (max-width: 620px) {
+  .home-gallery--expanded.section {
+    padding-block: 48px;
+  }
 }

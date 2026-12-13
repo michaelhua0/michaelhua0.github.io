@@ -129,22 +129,6 @@
     gap: 4px;
   }
 
-  .home-gallery__grid {
-    display: block;
-    columns: 2;
-    column-gap: 8px;
-  }
-
-  .home-gallery__item {
-    max-width: none;
-    margin: 0 0 8px;
-    break-inside: avoid;
-  }
-
-  .home-gallery__photo {
-    height: auto;
-  }
-
   .project__gallery-grid,
   .project__pager {
     grid-template-columns: 1fr;
